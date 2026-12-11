@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design a travel experience around the way you like to explore.">
+  <title>Trip Atelier — Design a trip that feels like you</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #702d3d;
+      --wine-deep: #4e1f2d;
+      --gold: #bc9450;
+      --gold-soft: #f1e7d1;
+      --paper: #f8f4ec;
+      --card: #fffdf9;
+      --ink: #30282c;
+      --muted: #71686b;
+      --line: #e5d9c8;
+      --sage: #526b5c;
+      --shadow: 0 18px 50px rgba(68, 39, 43, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px max(24px, calc((100vw - 1160px) / 2));
+      background: var(--wine);
+      color: #fffaf0;
+      border-bottom: 3px solid var(--gold);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #e9d3a3;
+      border-radius: 50%;
+      color: #f0d28b;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; letter-spacing: .09em; text-transform: uppercase; }
+    .back-link { color: #fffaf0; font-size: .92rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .back-link:hover { color: #f0d28b; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(52px, 8vw, 92px) 24px 82px;
+      color: #fffaf0;
+      background:
+        radial-gradient(ellipse at 83% 10%, rgba(213, 177, 111, .22), transparent 29%),
+        radial-gradient(ellipse at 10% 100%, rgba(255, 255, 255, .08), transparent 32%),
+        linear-gradient(125deg, #4e1f2d, #702d3d 55%, #89533e);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: max(-88px, calc((100vw - 1380px) / 2));
+      bottom: -220px;
+      border: 1px solid rgba(255, 250, 240, .16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255, 250, 240, .025), 0 0 0 58px rgba(255, 250, 240, .025);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 14px; color: #f0d28b; font-size: .76rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.6rem, 6.4vw, 5.2rem); font-weight: 500; letter-spacing: -.045em; line-height: .99; }
+    .hero-copy { max-width: 620px; margin-bottom: 0; color: #f6eade; font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .hero-note { display: inline-flex; align-items: center; gap: 9px; margin-top: 29px; color: #f0d28b; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .hero-note::before { content: "✦"; font-size: 1.1rem; }
+    main { max-width: 1160px; margin: -34px auto 0; padding: 0 24px 72px; position: relative; z-index: 2; }
+    .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .88fr); align-items: start; gap: 24px; }
+    .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .preferences { padding: clamp(22px, 4vw, 38px); }
+    .section-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; margin-bottom: 26px; }
+    .section-heading h2 { margin-bottom: 6px; color: var(--wine-deep); font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; font-weight: 500; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .step-count { flex: 0 0 auto; padding: 7px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--wine); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .choice-group { margin: 0 0 26px; }
+    .choice-group:last-of-type { margin-bottom: 22px; }
+    legend { margin-bottom: 11px; color: var(--ink); font-size: .95rem; font-weight: 800; }
+    .legend-number { margin-right: 7px; color: var(--gold); font-family: Georgia, serif; font-size: 1.05rem; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice { position: relative; display: block; cursor: pointer; }
+    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice-card {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      transition: border-color .16s, background-color .16s, box-shadow .16s, transform .16s;
+    }
+    .choice-card:hover { border-color: #c5a66d; transform: translateY(-1px); }
+    .choice input:checked + .choice-card { border-color: var(--wine); background: #fbf5f1; box-shadow: inset 0 0 0 1px var(--wine); }
+    .choice input:focus-visible + .choice-card { outline: 3px solid #d9bb7c; outline-offset: 3px; }
+    .choice-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--paper); font-size: 1.05rem; }
+    .choice-copy { min-width: 0; }
+    .choice-title { display: block; color: var(--wine-deep); font-size: .86rem; font-weight: 800; line-height: 1.2; }
+    .choice-detail { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; line-height: 1.25; }
+    .choices.compact .choice-card { min-height: 49px; justify-content: center; padding: 8px; text-align: center; }
+    .choices.compact .choice-title { font-size: .83rem; }
+    .choices.compact .choice-detail { display: none; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 3px; }
+    .primary-button, .quiet-button { min-height: 48px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .92rem; font-weight: 800; transition: transform .15s, box-shadow .15s, background-color .15s; }
+    .primary-button { padding: 0 23px; border: 0; color: #fffaf0; background: var(--wine); box-shadow: 0 4px 0 var(--wine-deep); }
+    .primary-button:hover { background: var(--wine-deep); transform: translateY(-1px); box-shadow: 0 5px 0 #381622; }
+    .primary-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wine-deep); }
+    .quiet-button { padding: 0 15px; border: 1px solid var(--line); color: var(--muted); background: transparent; }
+    .quiet-button:hover { border-color: var(--gold); color: var(--wine); }
+    .privacy-note { margin: 16px 0 0; color: var(--muted); font-size: .77rem; }
+    .result-panel { position: sticky; top: 22px; overflow: hidden; }
+    .result-top { padding: 25px 27px 23px; color: #fffaf0; background: linear-gradient(135deg, var(--wine-deep), var(--wine)); }
+    .result-top .eyebrow { margin-bottom: 9px; }
+    .result-top h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; font-weight: 500; }
+    .result-body { min-height: 350px; padding: 26px 27px 28px; }
+    .empty-state { display: grid; min-height: 280px; align-content: center; justify-items: center; padding: 20px; text-align: center; }
+    .empty-orbit { display: grid; width: 82px; height: 82px; place-items: center; margin-bottom: 18px; border: 1px solid #dfca9e; border-radius: 50%; background: radial-gradient(circle, #fffdf9 43%, #f2e8d5 45%, #f2e8d5 60%, transparent 62%); color: var(--wine); font-size: 2rem; }
+    .empty-state h3 { margin-bottom: 8px; color: var(--wine-deep); font-family: Georgia, serif; font-size: 1.35rem; font-weight: 500; }
+    .empty-state p { max-width: 265px; margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+    .trip-summary { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .trip-summary h3 { margin: 0 0 5px; color: var(--wine-deep); font-family: Georgia, serif; font-size: 1.65rem; font-weight: 500; line-height: 1.1; }
+    .trip-summary p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .match-badge { flex: 0 0 auto; padding: 7px 9px; border-radius: 8px; background: #e8eee8; color: var(--sage); font-size: .68rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .trip-blurb { margin: 17px 0 20px; color: #51474a; font-size: .92rem; }
+    .itinerary-label { margin: 0 0 11px; color: var(--wine); font-size: .72rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .itinerary { display: grid; gap: 9px; }
+    .day-card { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: start; padding: 12px; border: 1px solid #eee5d8; border-radius: 11px; background: #fff; }
+    .day-number { padding-top: 1px; color: var(--gold); font-family: Georgia, serif; font-size: .83rem; font-weight: 700; text-transform: uppercase; }
+    .day-card h4 { margin: 0 0 4px; color: var(--wine-deep); font-size: .88rem; }
+    .day-card p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .design-notes { display: grid; gap: 8px; margin-top: 17px; padding: 15px; border-radius: 11px; background: #f7f2e8; }
+    .design-notes h4 { margin: 0 0 1px; color: var(--wine-deep); font-family: Georgia, serif; font-size: 1rem; font-weight: 500; }
+    .design-note { display: flex; gap: 8px; align-items: start; color: #5e5557; font-size: .77rem; }
+    .design-note::before { content: "✓"; color: var(--sage); font-weight: 900; }
+    .result-actions { display: flex; justify-content: center; margin-top: 17px; }
+    .regenerate-button { min-height: 43px; color: var(--wine); border-color: #d9c8aa; }
+    .regenerate-button:hover { background: #fbf5f1; }
+    .footer-note { margin: 22px auto 0; color: #80777a; font-size: .75rem; text-align: center; }
+    @media (max-width: 850px) {
+      .studio { grid-template-columns: minmax(0, 1fr); }
+      .result-panel { position: static; }
+      .result-body { min-height: 0; }
+    }
+    @media (max-width: 520px) {
+      .topbar { padding: 14px 18px; }
+      .brand-name { font-size: .88rem; }
+      .back-link { font-size: .8rem; }
+      .hero { padding: 56px 20px 72px; }
+      main { padding: 0 14px 48px; }
+      .preferences { padding: 21px 17px; }
+      .choices.three { grid-template-columns: 1fr; }
+      .choices.three .choice-card { min-height: 57px; }
+      .choices.three .choice-detail { display: block; }
+      .choice-card { min-height: 65px; padding: 9px; gap: 8px; }
+      .choice-icon { flex-basis: 30px; width: 30px; height: 30px; }
+      .choice-title { font-size: .8rem; }
+      .choice-detail { font-size: .67rem; }
+      .result-top, .result-body { padding-right: 19px; padding-left: 19px; }
+      .section-heading { gap: 8px; }
+      .step-count { font-size: .64rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="fromscratch.html" aria-label="Trip Atelier home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-name">Trip Atelier</span>
+    </a>
+    <a class="back-link" href="fromscratch.html">← Back to the travel page</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">A little experience design, a lot of discovery</p>
+      <h1>Make a trip that feels like you.</h1>
+      <p class="hero-copy">Every great trip starts with how you want to feel. Set a few preferences and this mini studio will shape them into a thoughtful travel experience.</p>
+      <div class="hero-note">Your taste is the starting point</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="studio">
+      <form class="panel preferences" id="trip-form">
+        <div class="section-heading">
+          <div>
+            <h2>Design your trip</h2>
+            <p>There are no wrong answers. Follow your curiosity.</p>
+          </div>
+          <span class="step-count">5 quick picks</span>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend><span class="legend-number">01</span>What are you craving?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="mood" value="food" checked><span class="choice-card"><span class="choice-icon" aria-hidden="true">🥐</span><span class="choice-copy"><span class="choice-title">A taste of somewhere</span><span class="choice-detail">Markets, cafés, local flavors</span></span></span></label>
+            <label class="choice"><input type="radio" name="mood" value="nature"><span class="choice-card"><span class="choice-icon" aria-hidden="true">⛰️</span><span class="choice-copy"><span class="choice-title">Room to breathe</span><span class="choice-detail">Fresh air, trails, big views</span></span></span></label>
+            <label class="choice"><input type="radio" name="mood" value="culture"><span class="choice-card"><span class="choice-icon" aria-hidden="true">🏛️</span><span class="choice-copy"><span class="choice-title">Stories and culture</span><span class="choice-detail">History, craft, neighborhood life</span></span></span></label>
+            <label class="choice"><input type="radio" name="mood" value="design"><span class="choice-card"><span class="choice-icon" aria-hidden="true">🪡</span><span class="choice-copy"><span class="choice-title">Beautiful details</span><span class="choice-detail">Architecture, art, thoughtful spaces</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend><span class="legend-number">02</span>What pace feels right?</legend>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="pace" value="slow"><span class="choice-card"><span class="choice-copy"><span class="choice-title">Unhurried</span><span class="choice-detail">One anchor, plenty of pause</span></span></span></label>
+            <label class="choice"><input type="radio" name="pace" value="balanced" checked><span class="choice-card"><span class="choice-copy"><span class="choice-title">A little of both</span><span class="choice-detail">A plan with room to wander</span></span></span></label>
+            <label class="choice"><input type="radio" name="pace" value="full"><span class="choice-card"><span class="choice-copy"><span class="choice-title">Full of discovery</span><span class="choice-detail">Make the most of each day</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend><span class="legend-number">03</span>Who’s coming along?</legend>
+          <div class="choices three compact">
+            <label class="choice"><input type="radio" name="company" value="solo" checked><span class="choice-card"><span class="choice-copy"><span class="choice-title">Just me</span></span></span></label>
+            <label class="choice"><input type="radio" name="company" value="two"><span class="choice-card"><span class="choice-copy"><span class="choice-title">Two of us</span></span></span></label>
+            <label class="choice"><input type="radio" name="company" value="family"><span class="choice-card"><span class="choice-copy"><span class="choice-title">My people</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend><span class="legend-number">04</span>What should the spending feel like?</legend>
+          <div class="choices three compact">
+            <label class="choice"><input type="radio" name="spend" value="thoughtful" checked><span class="choice-card"><span class="choice-copy"><span class="choice-title">Thoughtful</span></span></span></label>
+            <label class="choice"><input type="radio" name="spend" value="comfortable"><span class="choice-card"><span class="choice-copy"><span class="choice-title">Comfortable</span></span></span></label>
+            <label class="choice"><input type="radio" name="spend" value="splurge"><span class="choice-card"><span class="choice-copy"><span class="choice-title">A special treat</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend><span class="legend-number">05</span>How long do you have?</legend>
+          <div class="choices three compact">
+            <label class="choice"><input type="radio" name="days" value="3" checked><span class="choice-card"><span class="choice-copy"><span class="choice-title">A long weekend</span></span></span></label>
+            <label class="choice"><input type="radio" name="days" value="5"><span class="choice-card"><span class="choice-copy"><span class="choice-title">Five days</span></span></span></label>
+            <label class="choice"><input type="radio" name="days" value="7"><span class="choice-card"><span class="choice-copy"><span class="choice-title">A full week</span></span></span></label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Design my trip <span aria-hidden="true">→</span></button>
+          <button class="quiet-button" type="reset">Start over</button>
+        </div>
+        <p class="privacy-note">Your choices stay right here. This is a creative trip-planning prototype.</p>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div class="result-top">
+          <p class="eyebrow">Your experience blueprint</p>
+          <h2 id="result-heading">A trip, shaped around you</h2>
+        </div>
+        <div class="result-body" id="result" aria-live="polite" aria-atomic="true">
+          <div class="empty-state">
+            <div class="empty-orbit" aria-hidden="true">✦</div>
+            <h3>Your canvas is ready</h3>
+            <p>Choose what matters to you, then let’s turn those preferences into a trip.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">A small experiment in designing travel around people, not checklists.</p>
+  </main>
+
+  <script>
+    const destinations = [
+      {
+        name: "Lisbon, Portugal", region: "Europe · city & coast", tags: ["food", "culture", "design"],
+        pitch: "A sunlit city of tiled streets, neighborhood cafés, and ocean air. This plan gives you a local rhythm, with a little room to follow whatever catches your eye.",
+        moments: ["Wander Alfama’s lanes before the day warms up", "Taste your way through a neighborhood market", "Ride a historic tram, then walk the route back", "Take a slow afternoon by the river in Belém", "Find a small fado house for an evening of music", "Follow the viewpoints above the old town", "Take the train out for a breezy afternoon by the sea"]
+      },
+      {
+        name: "Lauterbrunnen, Switzerland", region: "Swiss Alps · valley & village", tags: ["nature", "culture"],
+        pitch: "A deep-green valley framed by waterfalls and high peaks. The experience is built around the landscape, with gentle village moments between the big views.",
+        moments: ["Take the valley-floor path beneath the waterfalls", "Ride up to a mountain village for a long-view lunch", "Pause at Staubbach Falls as the afternoon light shifts", "Choose a short trail and let the scenery set the pace", "Share a simple alpine meal after a fresh-air day", "Explore the quiet lanes of Mürren or Wengen", "Save a clear morning for a cable-car panorama"]
+      },
+      {
+        name: "Kyoto, Japan", region: "Japan · tradition & craft", tags: ["culture", "design", "food"],
+        pitch: "A thoughtful mix of gardens, craft, and small food discoveries. Early starts leave room for quiet moments before the city’s most-loved places fill up.",
+        moments: ["Visit a garden in the soft morning light", "Explore a craft street and its small workshops", "Try a seasonal lunch around Nishiki Market", "Walk the Philosopher’s Path at an easy pace", "Choose a tea house for a quiet reset", "Find a neighborhood ramen shop for dinner", "Take an early walk through a shrine’s forested approach"]
+      },
+      {
+        name: "Mexico City, Mexico", region: "Mexico · design & flavor", tags: ["food", "culture", "design"],
+        pitch: "Color, architecture, and generous food culture come together here. The plan balances a few meaningful anchors with time to linger in the neighborhoods between them.",
+        moments: ["Start with coffee and a warm pan dulce", "Explore the murals and courtyards of the historic center", "Taste your way through a market lunch", "Spend an afternoon among Roma and Condesa’s leafy streets", "Pick one museum that matches your curiosity", "Settle in for a long, local dinner", "Take an easy walk through Chapultepec’s green space"]
+      },
+      {
+        name: "Copenhagen, Denmark", region: "Denmark · design & harbor", tags: ["design", "culture", "food"],
+        pitch: "Good design shows up in the everyday: bikes, harbor swims, bakeries, and cozy public spaces. This experience uses the city’s neighborhoods as the itinerary.",
+        moments: ["Walk the harbor before the cafés get busy", "Browse a design museum at your own pace", "Take a bakery stop and follow the bike lanes", "Spend a slow hour by the water in Nyhavn", "Explore a neighborhood shop or artist studio", "Share a candlelit dinner in a cozy local spot", "Cross the harbor for a swim or a long waterside walk"]
+      },
+      {
+        name: "Vancouver, Canada", region: "Canada · city & mountains", tags: ["nature", "food", "design"],
+        pitch: "A city where forest, water, and good food are close together. The plan keeps transitions simple so the outdoors can be part of the day, not a separate expedition.",
+        moments: ["Walk or cycle the seawall with a coffee stop", "Take a forest path in Stanley Park", "Explore Granville Island’s public market", "Choose a beach for an unhurried afternoon", "Ride up for a mountain view if the weather is clear", "Find a neighborhood spot for Pacific Northwest flavors", "Leave a flexible morning for a favorite view or a second coffee"]
+      }
+    ];
+
+    const groupNotes = {
+      solo: "Solo-friendly moments and easy choices are built into the day.",
+      two: "There’s room for shared highlights and a few choose-your-own moments.",
+      family: "The rhythm leaves breathing room for breaks and easy, shared activities."
+    };
+    const spendNotes = {
+      thoughtful: "Keep the trip thoughtful with public spaces, local transit, and one special paid experience.",
+      comfortable: "Mix neighborhood favorites with a couple of memorable experiences worth planning ahead.",
+      splurge: "Choose one standout experience to make the trip feel like a special occasion."
+    };
+    const paceNotes = {
+      slow: "One main moment each day, with generous space to pause or change plans.",
+      balanced: "A clear anchor plus a second idea, leaving space for happy detours.",
+      full: "A fuller day with an extra optional stop; skip it whenever a moment deserves more time."
+    };
+
+    const form = document.getElementById("trip-form");
+    const result = document.getElementById("result");
+    let previousDestination = null;
+
+    function getChoice(data, key) { return data.get(key); }
+
+    function chooseDestination(mood, excludeName = null) {
+      const ranked = destinations
+        .map((destination, index) => ({ destination, index, score: destination.tags.includes(mood) ? 2 : 0 }))
+        .sort((a, b) => b.score - a.score || a.index - b.index);
+      const bestScore = ranked[0].score;
+      let bestMatches = ranked.filter(item => item.score === bestScore);
+      if (bestMatches.length > 1 && excludeName) {
+        bestMatches = bestMatches.filter(item => item.destination.name !== excludeName);
+      }
+      return bestMatches[Math.floor(Math.random() * bestMatches.length)].destination;
+    }
+
+    function makeItinerary(destination, days, pace) {
+      const count = Number(days);
+      return Array.from({ length: count }, (_, index) => {
+        const moment = destination.moments[index % destination.moments.length];
+        const extraMoment = destination.moments[(index + 3) % destination.moments.length];
+        const dayLabel = index === 0 ? "Arrive & settle" : index === count - 1 ? "One last favorite" : "Follow your curiosity";
+        let detail = paceNotes[pace];
+        if (pace === "slow") detail = `Make time for ${extraMoment.toLowerCase()} if it feels right.`;
+        if (pace === "full") detail = `${extraMoment} is an optional second stop.`;
+        return `<article class="day-card"><span class="day-number">Day ${index + 1}</span><div><h4>${dayLabel}: ${moment}</h4><p>${detail}</p></div></article>`;
+      }).join("");
+    }
+
+    function designTrip(event, tryAnother = false) {
+      if (event) event.preventDefault();
+      const data = new FormData(form);
+      const mood = getChoice(data, "mood");
+      const pace = getChoice(data, "pace");
+      const company = getChoice(data, "company");
+      const spend = getChoice(data, "spend");
+      const days = getChoice(data, "days");
+      const destination = chooseDestination(mood, tryAnother ? previousDestination?.name : null);
+      previousDestination = destination;
+      const tripLength = Number(days) === 3 ? "long weekend" : `${days} days`;
+      const matchText = {
+        food: "The Flavor Seeker",
+        nature: "The Fresh-Air Finder",
+        culture: "The Story Collector",
+        design: "The Detail Noticer"
+      }[mood];
+
+      result.innerHTML = `
+        <div class="trip-summary">
+          <div><h3>${destination.name}</h3><p>${destination.region} · ${tripLength}</p></div>
+          <span class="match-badge">${matchText}</span>
+        </div>
+        <p class="trip-blurb">${destination.pitch}</p>
+        <p class="itinerary-label">Your ${days}-day experience</p>
+        <div class="itinerary">${makeItinerary(destination, days, pace)}</div>
+        <div class="design-notes">
+          <h4>The design choices</h4>
+          <div class="design-note">${paceNotes[pace]}</div>
+          <div class="design-note">${groupNotes[company]}</div>
+          <div class="design-note">${spendNotes[spend]}</div>
+        </div>
+        <div class="result-actions"><button class="quiet-button regenerate-button" id="regenerate-button" type="button">↻ Try another destination</button></div>`;
+      document.getElementById("regenerate-button").addEventListener("click", () => designTrip(null, true));
+    }
+
+    form.addEventListener("submit", designTrip);
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        previousDestination = null;
+        result.innerHTML = `<div class="empty-state"><div class="empty-orbit" aria-hidden="true">✦</div><h3>Your canvas is ready</h3><p>Choose what matters to you, then let’s turn those preferences into a trip.</p></div>`;
+      }, 0);
+    });
+  </script>
+</body>
+</html>
